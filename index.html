@@ -132,28 +132,51 @@ $("fermer").addEventListener("click", () => ouvrir(false));
 // WebGL
 const gl = canvas.getContext("webgl", { antialias: false, premultipliedAlpha: false });
 const SOMMETS = `attribute vec2 a;varying vec2 v;void main(){v=a*.5+.5;gl_Position=vec4(a,0.,1.);}`;
+// Où aller chercher, dans un plan, ce qui s'affiche au point p de l'écran ? Chaque point du plan se décale selon
+// sa profondeur. On estime d'abord le décalage, puis on vérifie, du plus proche au plus lointain, si quelque chose de
+// plus proche ne vient pas se placer là : c'est ce qui fait passer une feuille devant celle de derrière.
+const chercher = (nom, prof) => `vec2 ${nom}(vec2 p){
+  float m=M(${prof}(p));
+  for(int i=0;i<3;i++)m=M(${prof}(p-vue*m));
+  if(relief<=0.)return p-vue*m;
+  float a=max(0.,m-relief*1.6),pas=(m-a)/8.;
+  float mp=a,fp=M(${prof}(p-vue*a))-a;
+  if(fp<=0.||pas<=0.)return p-vue*a;
+  for(int i=1;i<8;i++){
+    float mi=a+pas*float(i),fi=M(${prof}(p-vue*mi))-mi;
+    if(fi<=0.)return p-vue*mix(mp,mi,fp/(fp-fi));
+    mp=mi;fp=fi;
+  }
+  return p-vue*m;
+}`;
 const FRAGMENTS = `precision highp float;
 varying vec2 v;
 uniform sampler2D c0,c1,c2,c3,decoupes,cartes;
 uniform vec2 vue,ech,ori;
-uniform float courbe,voir,nb;
+uniform float courbe,voir,nb,relief;
 // Part de mouvement selon la profondeur : 0 pour le plus proche (il reste en place), 1 pour le plus lointain.
 // L'écran est une fenêtre : le plus proche est contre la vitre, tout le reste est derrière.
 float M(float d){return 1.-pow(d,courbe);}
 // Profondeurs des plans : deux cases côte à côte dans la même image (plans 0, 1, 2 à gauche ; plan 3 à droite).
 vec3 pA(vec2 s){return texture2D(cartes,vec2(clamp(s.x,.002,.998)*.5,s.y)).rgb;}
-float pB(vec2 s){return texture2D(cartes,vec2(.5+clamp(s.x,.002,.998)*.5,s.y)).r;}
+float p0(vec2 s){return pA(s).r;}
+float p1(vec2 s){return pA(s).g;}
+float p2(vec2 s){return pA(s).b;}
+float p3(vec2 s){return texture2D(cartes,vec2(.5+clamp(s.x,.002,.998)*.5,s.y)).r;}
+${chercher("s0", "p0")}
+${chercher("s1", "p1")}
+${chercher("s2", "p2")}
+${chercher("s3", "p3")}
 void main(){
   vec2 p=ori+v*ech;
-  // Plan 0, le plus lointain : il est plein, et sa profondeur est continue.
-  vec2 s=p;
-  for(int i=0;i<5;i++)s=p-vue*M(pA(s).r);
+  // Plan 0, le plus lointain : il est plein.
+  vec2 s=s0(p);
   vec3 c=texture2D(c0,s).rgb;
-  vec3 carte=vec3(pA(s).r);
+  vec3 carte=vec3(p0(s));
   // Plans suivants, de plus en plus proches : chacun est découpé et glisse par-dessus ceux de derrière.
-  if(nb>1.5){s=p;for(int i=0;i<3;i++)s=p-vue*M(pA(s).g);float a=texture2D(decoupes,s).r;c=mix(c,texture2D(c1,s).rgb,a);carte=mix(carte,vec3(.5,.72,1.)*(.35+pA(s).g),a);}
-  if(nb>2.5){s=p;for(int i=0;i<3;i++)s=p-vue*M(pA(s).b);float a=texture2D(decoupes,s).g;c=mix(c,texture2D(c2,s).rgb,a);carte=mix(carte,vec3(.55,1.,.62)*(.35+pA(s).b),a);}
-  if(nb>3.5){s=p;for(int i=0;i<3;i++)s=p-vue*M(pB(s));float a=texture2D(decoupes,s).b;c=mix(c,texture2D(c3,s).rgb,a);carte=mix(carte,vec3(1.,.72,.54)*(.35+pB(s)),a);}
+  if(nb>1.5){s=s1(p);float a=texture2D(decoupes,s).r;c=mix(c,texture2D(c1,s).rgb,a);carte=mix(carte,vec3(.5,.72,1.)*(.35+p1(s)),a);}
+  if(nb>2.5){s=s2(p);float a=texture2D(decoupes,s).g;c=mix(c,texture2D(c2,s).rgb,a);carte=mix(carte,vec3(.55,1.,.62)*(.35+p2(s)),a);}
+  if(nb>3.5){s=s3(p);float a=texture2D(decoupes,s).b;c=mix(c,texture2D(c3,s).rgb,a);carte=mix(carte,vec3(1.,.72,.54)*(.35+p3(s)),a);}
   gl_FragColor=vec4(mix(c,carte,voir),1.);
 }`;
 const shader = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
@@ -168,7 +191,7 @@ const aPos = gl.getAttribLocation(prog, "a");
 gl.enableVertexAttribArray(aPos);
 gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
 const U = {};
-for (const n of ["c0", "c1", "c2", "c3", "decoupes", "cartes", "vue", "ech", "ori", "courbe", "voir", "nb"]) U[n] = gl.getUniformLocation(prog, n);
+for (const n of ["c0", "c1", "c2", "c3", "decoupes", "cartes", "vue", "ech", "ori", "courbe", "voir", "nb", "relief"]) U[n] = gl.getUniformLocation(prog, n);
 
 // Six textures, créées une fois, puis remplies à chaque changement d'image :
 // les couleurs des plans (quatre au plus), leurs découpes, leurs profondeurs.
@@ -298,6 +321,7 @@ const dessiner = (t) => {
   gl.uniform1f(U.courbe, COURBE);
   gl.uniform1f(U.voir, voir);
   gl.uniform1f(U.nb, nbPlans);
+  gl.uniform1f(U.relief, reliefImage);
   gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   requestAnimationFrame(dessiner);
 };
@@ -306,19 +330,20 @@ const dessiner = (t) => {
 window.demoFixer = (x, y) => { source = "test"; derniereAction = Infinity; cible.x = pos.x = x; cible.y = pos.y = y; };
 
 // Choix de l'image. Chaque essai a son dossier (essais/03/) et se décompose en plans, du plus lointain au plus proche :
-//   calques.json : le nombre de plans (de 1 à 4)
+//   calques.json : le nombre de plans (de 1 à 4) et l'ampleur du relief à l'intérieur des plans
 //   plan-0.webp, plan-1.webp… : les couleurs de chaque plan ; le plus proche garde l'image d'origine (image.webp)
 //   decoupes.png : la découpe des plans 1, 2, 3 (rouge, vert, bleu) ; cartes.png : la profondeur de chaque plan
 const fichiersDe = (plans) => [...Array.from({ length: plans - 1 }, (_, k) => "plan-" + k + ".webp"), "image.webp"];
 const lireCalques = async (dossier) => {
   const r = await fetch(dossier + "calques.json");
   if (!r.ok) throw new Error("calques introuvables : " + dossier);
-  return Math.max(1, Math.min(PLANS_MAX, (await r.json()).plans | 0));
+  const c = await r.json();
+  return { plans: Math.max(1, Math.min(PLANS_MAX, c.plans | 0)), relief: Math.max(0, Math.min(0.5, +c.relief || 0)) };
 };
 const adresse = new URLSearchParams(location.search);
 const nu = adresse.get("nu") === "1"; // pour les contrôles : seulement l'image, sans habillage
 document.body.classList.toggle("nu", nu);
-let liste = [], courant = -1, jeton = 0, lance = false, nbPlans = 1;
+let liste = [], courant = -1, jeton = 0, lance = false, nbPlans = 1, reliefImage = 0;
 const vignettes = $("vignettes"), compteur = $("compteur");
 const majChoix = () => {
   if (courant < 0) return;
@@ -338,20 +363,21 @@ const choisir = async (n) => {
   const mien = ++jeton, dossier = "essais/" + liste[n].id + "/";
   compteur.textContent = "…";
   try {
-    const plans = await lireCalques(dossier);
+    const { plans, relief } = await lireCalques(dossier);
     const [decoupes, cartes, ...couleurs] = await Promise.all(["decoupes.png", "cartes.png", ...fichiersDe(plans)].map((f) => charger(dossier + f)));
     if (mien !== jeton) return; // une autre image a été demandée entre-temps
     couleurs.forEach((image, k) => texture(k, image));
     texture(4, decoupes);
     texture(5, cartes);
     nbPlans = plans;
+    reliefImage = relief;
     courant = n;
     majChoix();
     if (!lance) { lance = true; cadrer(); requestAnimationFrame(dessiner); }
     // L'image suivante est préparée d'avance, pour passer de l'une à l'autre sans attendre.
     if (!nu) {
       const suite = "essais/" + liste[(n + 1) % liste.length].id + "/";
-      lireCalques(suite).then((p) => ["decoupes.png", "cartes.png", ...fichiersDe(p)].forEach((f) => { new Image().src = suite + f; })).catch(() => {});
+      lireCalques(suite).then((c) => ["decoupes.png", "cartes.png", ...fichiersDe(c.plans)].forEach((f) => { new Image().src = suite + f; })).catch(() => {});
     }
   } catch (e) {
     if (mien === jeton) { dire("erreur, " + e.message); majChoix(); }

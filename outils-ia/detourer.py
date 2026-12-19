@@ -1,8 +1,9 @@
 """Détoure le sujet d'une image avec BiRefNet (licence MIT).
 
-Usage : python detourer.py image.webp modele.onnx detourage.png
+Usage : python detourer.py modele.onnx image.webp detourage.png [image2.webp detourage2.png …]
 
-Le résultat est une image de même taille :
+Le modèle n'est chargé qu'une fois, puis chaque image est détourée à son tour.
+Chaque résultat est une image de même taille que la sienne :
   - rouge : détourage détaillé (l'image est parcourue en carrés qui se chevauchent, pour garder le détail) ;
   - vert  : détourage d'ensemble (l'image entière vue d'un coup, moins fine mais sans hésitation sur le sujet).
 """
@@ -20,10 +21,18 @@ ECT = np.array([0.229, 0.224, 0.225], np.float32)
 
 
 def main():
-    source, modele, sortie = sys.argv[1:4]
+    modele, paires = sys.argv[1], sys.argv[2:]
+    if not paires or len(paires) % 2:
+        sys.exit(__doc__)
+    session = ort.InferenceSession(modele, providers=["CPUExecutionProvider"])
+    for source, sortie in zip(paires[::2], paires[1::2]):
+        print(f"--- {source}", flush=True)
+        traiter(session, source, sortie)
+
+
+def traiter(session, source, sortie):
     image = Image.open(source).convert("RGB")
     largeur, hauteur = image.size
-    session = ort.InferenceSession(modele, providers=["CPUExecutionProvider"])
     entree = session.get_inputs()[0].name
 
     def detourer(morceau):

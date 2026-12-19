@@ -1,32 +1,88 @@
-# Calcule le détourage du premier plan de image.webp avec BiRefNet, sur une machine de GitHub.
+# Calcule le détourage du premier plan des images de essais/ avec BiRefNet, sur des machines de GitHub.
 # Se lance à la main (onglet Actions, ou « gh workflow run »).
+# Par défaut, seules les images qui n'ont pas encore de detourage.png sont calculées.
 name: Détourage du premier plan
 
 on:
   workflow_dispatch:
+    inputs:
+      tout:
+        description: "Refaire aussi les images déjà détourées"
+        type: boolean
+        default: false
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   detourer:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        lot: [0, 1, 2, 3]
     steps:
       - uses: actions/checkout@v4
+      - name: Images de ce lot
+        id: lot
+        env:
+          TOUT: ${{ inputs.tout }}
+          LOT: ${{ matrix.lot }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/sorties"
+          : > "$RUNNER_TEMP/a-faire.txt"
+          i=0
+          for d in essais/*/; do
+            n=$(basename "$d")
+            [ -f "$d/image.webp" ] || continue
+            if [ "$TOUT" = "true" ] || [ ! -f "$d/detourage.png" ]; then
+              if [ $((i % 4)) -eq "$LOT" ]; then
+                mkdir -p "$RUNNER_TEMP/sorties/$n"
+                printf '%s\n%s\n' "$d/image.webp" "$RUNNER_TEMP/sorties/$n/detourage.png" >> "$RUNNER_TEMP/a-faire.txt"
+              fi
+              i=$((i + 1))
+            fi
+          done
+          echo "nombre=$(($(wc -l < "$RUNNER_TEMP/a-faire.txt") / 2))" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-python@v5
+        if: steps.lot.outputs.nombre != '0'
         with:
           python-version: "3.12"
       - name: Bibliothèques
+        if: steps.lot.outputs.nombre != '0'
         run: pip install --quiet onnxruntime numpy pillow
       - name: Modèle de détourage (BiRefNet, licence MIT)
+        if: steps.lot.outputs.nombre != '0'
         run: curl -sSfL -o "$RUNNER_TEMP/birefnet.onnx" https://huggingface.co/onnx-community/BiRefNet-ONNX/resolve/main/onnx/model.onnx
       - name: Détourage
-        run: python outils-ia/detourer.py image.webp "$RUNNER_TEMP/birefnet.onnx" detourage.png
-      - name: Enregistrer le résultat dans le dépôt
+        if: steps.lot.outputs.nombre != '0'
+        run: xargs -d '\n' python outils-ia/detourer.py "$RUNNER_TEMP/birefnet.onnx" < "$RUNNER_TEMP/a-faire.txt"
+      - uses: actions/upload-artifact@v4
+        if: steps.lot.outputs.nombre != '0'
+        with:
+          name: detourages-${{ matrix.lot }}
+          path: ${{ runner.temp }}/sorties/
+          retention-days: 1
+
+  enregistrer:
+    needs: detourer
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: detourages-*
+          merge-multiple: true
+          path: essais
+      - name: Enregistrer les résultats dans le dépôt
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add detourage.png
-          git diff --cached --quiet || git commit -m "Détourage du premier plan calculé"
+          git add essais
+          git diff --cached --quiet || git commit -m "Détourages du premier plan calculés"
+          git pull --rebase -q
           git push

@@ -13,7 +13,7 @@
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;color:var(--ink);font:16px/1.55 Outfit,system-ui,sans-serif;background:#2a2235;overflow-x:clip}
-.decor{position:fixed;inset:0;background:url(fond.webp) center/cover;filter:blur(40px) brightness(.45) saturate(1.2);transform:scale(1.2);z-index:-1}
+.decor{position:fixed;inset:0;background:url(essais/01/fond.webp) center/cover;filter:blur(40px) brightness(.45) saturate(1.2);transform:scale(1.2);z-index:-1}
 main{min-height:100%;display:grid;grid-template-columns:auto minmax(0,380px);gap:56px;justify-content:center;align-items:center;padding:var(--esp)}
 .tel{position:relative;height:min(88vh,860px);aspect-ratio:944/2048;border-radius:44px;overflow:hidden;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 10px #111,0 0 0 11px #333;touch-action:none;user-select:none;-webkit-user-select:none}
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -278,7 +278,7 @@ const dessiner = (t) => {
 window.demoFixer = (x, y) => { source = "test"; derniereAction = Infinity; cible.x = pos.x = x; cible.y = pos.y = y; };
 
 // Le premier plan garde les couleurs de l'image d'origine ; decoupe.png dit où il est.
-Promise.all(["fond.webp", "image.webp", "decoupe.png", "cartes.png"].map(charger)).then((images) => {
+Promise.all(["fond.webp", "image.webp", "decoupe.png", "cartes.png"].map((f) => charger("essais/01/" + f))).then((images) => {
   images.forEach((image, n) => texture(n, image));
   ["fond", "plan1", "decoupe", "cartes"].forEach((nom, n) => gl.uniform1i(U[nom], n));
   cadrer();

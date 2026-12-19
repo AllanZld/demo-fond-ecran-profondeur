@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fond d'écran avec profondeur</title>
+<meta name="claude:search" content="Démonstration d'un fond d'écran de téléphone avec effet de profondeur : l'image bouge en relief quand on incline le téléphone, ou quand on fait glisser le doigt ou la souris. On y voit un écran verrouillé avec l'heure, une plage avec deux palmiers et un hamac au coucher du soleil, et des réglages d'intensité. Effet parallaxe, fond d'écran 3D, scène spatiale.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#fbf6f1;--doux:#e9dfe6;--accent:#ffb38a;--voile:rgba(28,22,40,.72);--bord:rgba(255,255,255,.16);--esp:24px}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color:var(--ink);font:16px/1.55 Outfit,system-ui,sans-serif;background:#2a2235;overflow-x:clip}
+.decor{position:fixed;inset:0;background:url(image.webp) center/cover;filter:blur(40px) brightness(.45) saturate(1.2);transform:scale(1.2);z-index:-1}
+main{min-height:100%;display:grid;grid-template-columns:auto minmax(0,380px);gap:56px;justify-content:center;align-items:center;padding:var(--esp)}
+.tel{position:relative;height:min(88vh,860px);aspect-ratio:944/2048;border-radius:44px;overflow:hidden;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 10px #111,0 0 0 11px #333;touch-action:none;user-select:none;-webkit-user-select:none}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.verrou{position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;align-items:center;padding:calc(9% + env(safe-area-inset-top)) 6% calc(6% + env(safe-area-inset-bottom));text-shadow:0 1px 12px rgba(0,0,0,.25)}
+.date{font-weight:500;font-size:clamp(15px,2.1vh,19px);margin:0}
+.heure{font-weight:300;font-size:clamp(64px,11vh,104px);line-height:1;margin:4px 0 0;letter-spacing:-.02em}
+.notif{margin-top:auto;width:100%;background:rgba(40,30,50,.42);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-radius:22px;padding:14px 16px;font-size:14px;line-height:1.4;text-shadow:none}
+.notif p{margin:0}
+.notif p+p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.notif .app{font-weight:600;font-size:13px;color:var(--doux);margin-bottom:4px}
+.panneau{display:flex;flex-direction:column;gap:20px}
+.panneau>*{margin:0}
+h1{font-weight:600;font-size:clamp(32px,4vw,44px);line-height:1.05}
+.panneau p{color:var(--doux);max-width:60ch}
+.note{font-size:14px;border-left:2px solid var(--accent);padding-left:12px}
+.reglages{display:flex;flex-direction:column;gap:16px;padding:20px;border:1px solid var(--bord);border-radius:20px;background:var(--voile)}
+.reglages>*{margin:0}
+button{font:inherit;font-weight:600;color:#2a1d22;background:var(--accent);border:0;border-radius:999px;min-height:44px;padding:0 20px}
+button.second{background:transparent;color:var(--ink);border:1px solid var(--bord)}
+button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+label{display:flex;flex-direction:column;gap:8px;font-weight:500}
+input[type=range]{width:100%;height:44px;accent-color:var(--accent)}
+.case{flex-direction:row;align-items:center;gap:12px;min-height:44px}
+.case input{width:22px;height:22px;accent-color:var(--accent);margin:0}
+#etat{font-size:14px;color:var(--doux)}
+.astuce{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:3;max-width:calc(100% - 160px);margin:0;padding:10px 16px;border-radius:22px;font-size:14px;line-height:1.35;background:rgba(40,30,50,.55);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);pointer-events:none}
+.astuce[hidden]{display:none}
+.ouvrir,#fermer{display:none}
+button:not(:disabled),input:is([type=checkbox],[type=range]):not(:disabled),label:has(input:is([type=checkbox]):not(:disabled)){cursor:pointer}
+@media (max-width:760px){
+  main{display:block;padding:0}
+  .tel{position:fixed;inset:0;height:auto;aspect-ratio:auto;border-radius:0;box-shadow:none}
+  .ouvrir{display:block;position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:3;background:rgba(40,30,50,.55);color:var(--ink);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+  .panneau{position:fixed;left:0;right:0;bottom:0;z-index:4;max-height:85vh;overflow:auto;padding:var(--esp) var(--esp) calc(var(--esp) + env(safe-area-inset-bottom));background:#1d1726;border-radius:24px 24px 0 0;transform:translateY(105%);transition:transform .3s ease}
+  .panneau.ouvert{transform:none}
+  #fermer{display:block}
+  body:has(.panneau.ouvert) :is(.ouvrir,.astuce){visibility:hidden}
+  h1{font-size:32px}
+  .verrou{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+}
+@media (pointer:coarse){.tel{cursor:pointer}}
+@media (prefers-reduced-motion:reduce){.panneau{transition:none}}
+</style>
+</head>
+<body>
+<div class="decor" aria-hidden="true"></div>
+<main>
+  <div class="tel" id="tel" role="img" aria-label="Écran verrouillé : plage au coucher du soleil avec deux palmiers et un hamac, qui bouge en relief">
+    <canvas id="vue"></canvas>
+    <div class="verrou" aria-hidden="true">
+      <p class="date" id="date">Samedi 19 décembre</p>
+      <p class="heure" id="heure">06:30</p>
+      <div class="notif">
+        <p class="app">Actualité positive · maintenant</p>
+        <p>Le Brésil a adopté une réforme historique réduisant le temps de travail, récemment entrée en vigueur. Cette avancée promet un meilleur équilibre entre vie pro et personnelle pour des millions de Brésiliens.</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="astuce" id="astuce" role="status" hidden>Touche l'écran pour activer l'inclinaison</p>
+  <button class="ouvrir" id="ouvrir" aria-controls="panneau" aria-expanded="false">Réglages</button>
+
+  <section class="panneau" id="panneau" aria-label="Réglages de la démonstration">
+    <h1>Fond d'écran avec profondeur</h1>
+    <p>L'image du jour de l'Actualité positive, avec sa profondeur calculée par l'IA. Incline le téléphone, ou fais glisser le doigt ou la souris sur l'image : les palmiers se détachent du ciel.</p>
+    <p class="note">Démonstration : profondeur seule. Le remplissage par IA de ce qui est caché derrière les palmiers viendra dans la vraie version.</p>
+    <div class="reglages">
+      <button id="capteur">Activer l'inclinaison</button>
+      <label for="intensite">Intensité de l'effet
+        <input type="range" id="intensite" min="0" max="150" value="100">
+      </label>
+      <label class="case" for="voirProfondeur"><input type="checkbox" id="voirProfondeur"> Voir la carte de profondeur</label>
+      <p id="etat" role="status">Mouvement : automatique</p>
+    </div>
+    <button class="second" id="fermer">Fermer</button>
+  </section>
+</main>
+
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const tel = $("tel"), canvas = $("vue"), etat = $("etat"), panneau = $("panneau");
+const IMG_L = 944, IMG_H = 2048, ASPECT = IMG_L / IMG_H;
+const AMPLITUDE = 0.06;    // déplacement maximal, en largeur d'image, à intensité 100 %
+const INTENSITE_MAX = 1.5; // le curseur va jusqu'à 150 %
+const PLAN_FIXE = 0.5;     // profondeur qui ne bouge pas
+const COURBE = 0.6;        // rapproche les palmiers du premier plan
+
+// Horloge de l'écran verrouillé
+const majHeure = () => {
+  const d = new Date();
+  $("heure").textContent = d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+  const j = d.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" });
+  $("date").textContent = j.charAt(0).toUpperCase() + j.slice(1);
+};
+majHeure();
+setInterval(majHeure, 10000);
+
+// Panneau sur téléphone
+const ouvrir = (oui) => { panneau.classList.toggle("ouvert", oui); $("ouvrir").setAttribute("aria-expanded", String(oui)); };
+$("ouvrir").addEventListener("click", () => ouvrir(true));
+$("fermer").addEventListener("click", () => ouvrir(false));
+
+// WebGL
+const gl = canvas.getContext("webgl", { antialias: false, premultipliedAlpha: false });
+const SOMMETS = `attribute vec2 a;varying vec2 v;void main(){v=a*.5+.5;gl_Position=vec4(a,0.,1.);}`;
+const FRAGMENTS = `precision highp float;
+varying vec2 v;
+uniform sampler2D img,dep;
+uniform vec2 dec,ech,ori;
+uniform float plan,courbe,voir;
+float D(vec2 s){return pow(texture2D(dep,s).r,courbe);}
+void main(){
+  vec2 p=ori+v*ech;
+  // On part du plus proche (h=1) vers le plus loin (h=0) : la première surface touchée cache les autres.
+  float hP=1.;vec2 sP=p-dec*(1.-plan);float dP=D(sP);vec2 s=sP;
+  if(dP<hP){
+    for(int i=1;i<=40;i++){
+      float h=1.-float(i)/40.;
+      vec2 sc=p-dec*(h-plan);
+      float d=D(sc);
+      if(d>=h){float a=dP-hP,b=d-h;s=mix(sP,sc,a/(a-b));break;}
+      hP=h;sP=sc;dP=d;s=sc;
+    }
+  }
+  vec3 c=texture2D(img,s).rgb;
+  gl_FragColor=vec4(mix(c,vec3(texture2D(dep,s).r),voir),1.);
+}`;
+const shader = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
+const prog = gl.createProgram();
+gl.attachShader(prog, shader(gl.VERTEX_SHADER, SOMMETS));
+gl.attachShader(prog, shader(gl.FRAGMENT_SHADER, FRAGMENTS));
+gl.linkProgram(prog);
+gl.useProgram(prog);
+gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+const aPos = gl.getAttribLocation(prog, "a");
+gl.enableVertexAttribArray(aPos);
+gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
+const U = {};
+for (const n of ["img", "dep", "dec", "ech", "ori", "plan", "courbe", "voir"]) U[n] = gl.getUniformLocation(prog, n);
+
+const texture = (unite, image) => {
+  const t = gl.createTexture();
+  gl.activeTexture(gl.TEXTURE0 + unite);
+  gl.bindTexture(gl.TEXTURE_2D, t);
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, image);
+  for (const [k, val] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, val);
+};
+const charger = (src) => new Promise((ok, ko) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ko(new Error("Image introuvable : " + src)); i.src = src; });
+
+// Mouvement : cible (de -1 à 1) et position lissée
+const cible = { x: 0, y: 0 }, pos = { x: 0, y: 0 };
+let source = "auto", derniereAction = -1e9, intensite = 1, voir = 0;
+
+const dire = (t) => { etat.textContent = "Mouvement : " + t; };
+const action = (s) => { derniereAction = performance.now(); if (source !== s) { source = s; dire({ capteur: "capteur du téléphone", doigt: "doigt", souris: "souris" }[s] || s); } };
+
+// Doigt ou souris
+const versCible = (e) => {
+  const r = tel.getBoundingClientRect();
+  cible.x = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width - 0.5) * 2));
+  cible.y = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height - 0.5) * 2));
+};
+tel.addEventListener("pointermove", (e) => {
+  if (source === "capteur") return;
+  if (e.pointerType === "mouse" || e.buttons) { versCible(e); action(e.pointerType === "mouse" ? "souris" : "doigt"); }
+});
+tel.addEventListener("pointerdown", (e) => { if (source !== "capteur") { versCible(e); action(e.pointerType === "mouse" ? "souris" : "doigt"); } });
+const relacher = () => { if (source !== "capteur") { cible.x = 0; cible.y = 0; } };
+tel.addEventListener("pointerup", relacher);
+tel.addEventListener("pointercancel", relacher);
+tel.addEventListener("pointerleave", relacher);
+
+// Capteur : l'effet suit l'écart avec la position de repos, qui se recentre doucement
+let repos = null, recu = false;
+const surOrientation = (e) => {
+  if (e.beta == null || e.gamma == null) return;
+  if (!recu) { recu = true; astuce.hidden = true; }
+  if (!repos) repos = { b: e.beta, g: e.gamma };
+  repos.b += (e.beta - repos.b) * 0.006;
+  repos.g += (e.gamma - repos.g) * 0.006;
+  cible.x = Math.max(-1, Math.min(1, (e.gamma - repos.g) / 18));
+  cible.y = Math.max(-1, Math.min(1, (e.beta - repos.b) / 18));
+  action("capteur");
+};
+// On écoute tout de suite : ça suffit là où le navigateur ne demande pas d'autorisation.
+window.addEventListener("deviceorientation", surOrientation);
+const astuce = $("astuce");
+const AUTORISATION = typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function";
+const tactile = window.matchMedia("(pointer: coarse)").matches;
+if (AUTORISATION && tactile) astuce.hidden = false;
+const prevenir = (texte) => {
+  dire(texte);
+  astuce.textContent = texte.charAt(0).toUpperCase() + texte.slice(1);
+  astuce.hidden = false;
+  setTimeout(() => { astuce.hidden = true; }, 4000);
+};
+let demande = false;
+const demander = async () => {
+  demande = true;
+  if (recu) return true;
+  try {
+    if (AUTORISATION) {
+      const r = await DeviceOrientationEvent.requestPermission();
+      if (r !== "granted") { prevenir("inclinaison bloquée ici, fais glisser le doigt"); return false; }
+    }
+    astuce.hidden = true;
+    setTimeout(() => { if (!recu) prevenir("le capteur ne répond pas ici, fais glisser le doigt"); }, 1500);
+    return true;
+  } catch (e) {
+    prevenir("inclinaison bloquée ici, fais glisser le doigt");
+    return false;
+  }
+};
+$("capteur").addEventListener("click", async () => { if (await demander()) ouvrir(false); });
+// Premier contact avec l'écran (iPhone) : on demande l'autorisation dans le même geste
+tel.addEventListener("click", () => { if (AUTORISATION && tactile && !demande && !recu) demander(); });
+
+$("intensite").addEventListener("input", (e) => { intensite = e.target.value / 100; });
+$("voirProfondeur").addEventListener("change", (e) => { voir = e.target.checked ? 1 : 0; });
+
+// Cadrage : l'image couvre l'écran, avec la marge qu'il faut pour bouger sans montrer les bords
+let ech = [1, 1], ori = [0, 0];
+const cadrer = () => {
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const w = Math.round(tel.clientWidth * dpr), h = Math.round(tel.clientHeight * dpr);
+  if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; gl.viewport(0, 0, w, h); }
+  const aspectEcran = w / h;
+  let fx = 1, fy = 1;
+  if (aspectEcran > ASPECT) fy = ASPECT / aspectEcran; else fx = aspectEcran / ASPECT;
+  const ampMax = AMPLITUDE * INTENSITE_MAX * Math.max(PLAN_FIXE, 1 - PLAN_FIXE);
+  const k = Math.min(1, (1 - 2 * ampMax) / fx, (1 - 2 * ampMax * ASPECT) / fy);
+  fx *= k; fy *= k;
+  ech = [fx, fy];
+  ori = [(1 - fx) / 2, (1 - fy) / 2];
+};
+const surveillant = new ResizeObserver(cadrer);
+surveillant.observe(tel);
+
+const reduit = window.matchMedia("(prefers-reduced-motion: reduce)");
+const dessiner = (t) => {
+  // Sans action depuis 3 s et sans capteur : balancement automatique, pour voir l'effet tout de suite
+  if (source !== "capteur" && t - derniereAction > 3000 && !reduit.matches) {
+    if (source !== "auto") { source = "auto"; dire("automatique"); }
+    cible.x = Math.sin(t / 1600) * 0.8;
+    cible.y = Math.sin(t / 2700) * 0.45;
+  }
+  pos.x += (cible.x - pos.x) * 0.12;
+  pos.y += (cible.y - pos.y) * 0.12;
+  const a = AMPLITUDE * intensite;
+  gl.uniform2f(U.dec, -pos.x * a, pos.y * a * ASPECT);
+  gl.uniform2f(U.ech, ech[0], ech[1]);
+  gl.uniform2f(U.ori, ori[0], ori[1]);
+  gl.uniform1f(U.plan, PLAN_FIXE);
+  gl.uniform1f(U.courbe, COURBE);
+  gl.uniform1f(U.voir, voir);
+  gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  requestAnimationFrame(dessiner);
+};
+
+// Pour les tests : fige la position (x et y de -1 à 1)
+window.demoFixer = (x, y) => { source = "test"; derniereAction = Infinity; cible.x = pos.x = x; cible.y = pos.y = y; };
+
+Promise.all([charger("image.webp"), charger("profondeur.png")]).then(([i, d]) => {
+  texture(0, i);
+  texture(1, d);
+  gl.uniform1i(U.img, 0);
+  gl.uniform1i(U.dep, 1);
+  cadrer();
+  requestAnimationFrame(dessiner);
+}).catch((e) => { dire("erreur, " + e.message); });
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

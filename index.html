@@ -79,7 +79,7 @@ button:not(:disabled),input:is([type=checkbox],[type=range]):not(:disabled),labe
   <section class="panneau" id="panneau" aria-label="Réglages de la démonstration">
     <h1>Fond d'écran avec profondeur</h1>
     <p>L'image du jour de l'Actualité positive, avec sa profondeur calculée par l'IA. Incline le téléphone, ou fais glisser le doigt ou la souris sur l'image : les palmiers se détachent du ciel.</p>
-    <p class="note">Les palmiers et le hamac sont découpés, et le ciel est reconstitué derrière eux : ils glissent d'un bloc, sans déformer l'image.</p>
+    <p class="note">Le sable du premier plan reste en place ; plus c'est loin, plus ça bouge. Ce qui était caché derrière les palmiers et le hamac est redessiné par une IA.</p>
     <div class="reglages">
       <button id="capteur">Activer l'inclinaison</button>
       <label for="intensite">Intensité de l'effet
@@ -97,9 +97,8 @@ button:not(:disabled),input:is([type=checkbox],[type=range]):not(:disabled),labe
 const $ = (id) => document.getElementById(id);
 const tel = $("tel"), canvas = $("vue"), etat = $("etat"), panneau = $("panneau");
 const IMG_L = 944, IMG_H = 2048, ASPECT = IMG_L / IMG_H;
-const AMPLITUDE = 0.09;    // force du déplacement à intensité 100 %
-const PIVOT = 0.27;        // profondeur qui ne bouge pas : le pied des palmiers
-const PRES = 0.6;          // ce qui est plus proche que le pivot bouge un peu moins, pour garder le sol calme
+const AMPLITUDE = 0.055;   // déplacement du plus lointain, en largeur d'image, à intensité 100 %
+const COURBE = 0.6;        // répartit le mouvement entre les plans : plus petit = plans mieux séparés
 
 // Horloge de l'écran verrouillé
 const majHeure = () => {
@@ -123,17 +122,18 @@ const FRAGMENTS = `precision highp float;
 varying vec2 v;
 uniform sampler2D fond,plan1,decoupe,cartes;
 uniform vec2 vue,ech,ori;
-uniform float pivot,pres,voir;
-// Écart de profondeur avec le pivot (0 = ne bouge pas).
-float E(float d){float e=d-pivot;return e>0.?e*pres:e;}
+uniform float courbe,voir;
+// Part de mouvement selon la profondeur : 0 pour le plus proche (il reste en place), 1 pour le plus lointain.
+// L'écran est une fenêtre : le plus proche est contre la vitre, tout le reste est derrière.
+float M(float d){return 1.-pow(d,courbe);}
 void main(){
   vec2 p=ori+v*ech;
   // Fond : sa profondeur est continue, on trouve vite le point à afficher.
   vec2 sf=p;
-  for(int i=0;i<5;i++)sf=p+vue*E(texture2D(cartes,sf).r);
+  for(int i=0;i<5;i++)sf=p-vue*M(texture2D(cartes,sf).r);
   // Premier plan : découpé, il glisse d'un bloc par-dessus le fond.
   vec2 sp=p;
-  for(int i=0;i<3;i++)sp=p+vue*E(texture2D(cartes,sp).g);
+  for(int i=0;i<3;i++)sp=p-vue*M(texture2D(cartes,sp).g);
   float a=texture2D(decoupe,sp).r;
   vec3 c=mix(texture2D(fond,sf).rgb,texture2D(plan1,sp).rgb,a);
   vec3 carte=mix(vec3(texture2D(cartes,sf).r),vec3(1.,.72,.54)*(.35+texture2D(cartes,sp).g),a);
@@ -151,7 +151,7 @@ const aPos = gl.getAttribLocation(prog, "a");
 gl.enableVertexAttribArray(aPos);
 gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
 const U = {};
-for (const n of ["fond", "plan1", "decoupe", "cartes", "vue", "ech", "ori", "pivot", "pres", "voir"]) U[n] = gl.getUniformLocation(prog, n);
+for (const n of ["fond", "plan1", "decoupe", "cartes", "vue", "ech", "ori", "courbe", "voir"]) U[n] = gl.getUniformLocation(prog, n);
 
 const texture = (unite, image) => {
   const t = gl.createTexture();
@@ -165,7 +165,7 @@ const texture = (unite, image) => {
 const charger = (src) => new Promise((ok, ko) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ko(new Error("Image introuvable : " + src)); i.src = src; });
 
 // Mouvement : place de l'œil par rapport à l'écran, de -1 à 1 (x vers la droite, y vers le haut).
-// L'écran se comporte comme une fenêtre : ce qui est loin suit l'œil, ce qui est proche part à l'opposé.
+// L'écran se comporte comme une fenêtre : le premier plan reste en place, et plus c'est loin, plus ça suit l'œil.
 const cible = { x: 0, y: 0 }, pos = { x: 0, y: 0 };
 let source = "auto", derniereAction = -1e9, intensite = 1, voir = 0;
 
@@ -245,7 +245,7 @@ const cadrer = () => {
   const aspectEcran = w / h;
   let fx = 1, fy = 1;
   if (aspectEcran > ASPECT) fy = ASPECT / aspectEcran; else fx = aspectEcran / ASPECT;
-  const ampMax = AMPLITUDE * intensite * Math.max(PIVOT, (1 - PIVOT) * PRES);
+  const ampMax = AMPLITUDE * intensite; // le plus lointain bouge de toute l'amplitude
   const k = Math.min(1, (1 - 2 * ampMax) / fx, (1 - 2 * ampMax * ASPECT) / fy);
   fx *= k; fy *= k;
   ech = [fx, fy];
@@ -268,8 +268,7 @@ const dessiner = (t) => {
   gl.uniform2f(U.vue, pos.x * a, pos.y * a * ASPECT);
   gl.uniform2f(U.ech, ech[0], ech[1]);
   gl.uniform2f(U.ori, ori[0], ori[1]);
-  gl.uniform1f(U.pivot, PIVOT);
-  gl.uniform1f(U.pres, PRES);
+  gl.uniform1f(U.courbe, COURBE);
   gl.uniform1f(U.voir, voir);
   gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   requestAnimationFrame(dessiner);
@@ -278,7 +277,8 @@ const dessiner = (t) => {
 // Pour les tests : fige la position (x et y de -1 à 1)
 window.demoFixer = (x, y) => { source = "test"; derniereAction = Infinity; cible.x = pos.x = x; cible.y = pos.y = y; };
 
-Promise.all(["fond.webp", "premier-plan.webp", "decoupe.png", "cartes.png"].map(charger)).then((images) => {
+// Le premier plan garde les couleurs de l'image d'origine ; decoupe.png dit où il est.
+Promise.all(["fond.webp", "image.webp", "decoupe.png", "cartes.png"].map(charger)).then((images) => {
   images.forEach((image, n) => texture(n, image));
   ["fond", "plan1", "decoupe", "cartes"].forEach((nom, n) => gl.uniform1i(U[nom], n));
   cadrer();

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Fond d'écran avec profondeur</title>
-<meta name="claude:search" content="Démonstration d'un fond d'écran de téléphone avec effet de profondeur : l'image bouge en relief quand on incline le téléphone, ou quand on fait glisser le doigt ou la souris. On y voit un écran verrouillé avec l'heure, une plage avec deux palmiers et un hamac au coucher du soleil, et des réglages d'intensité. Effet parallaxe, fond d'écran 3D, scène spatiale.">
+<meta name="claude:search" content="Démonstration d'un fond d'écran de téléphone avec effet de profondeur : l'image bouge en relief quand on incline le téléphone, ou quand on fait glisser le doigt ou la souris. On y voit un écran verrouillé avec l'heure, treize images d'essai à choisir, et des réglages d'intensité. Effet parallaxe, fond d'écran 3D, scène spatiale.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;600&display=swap" rel="stylesheet">
@@ -13,17 +13,13 @@
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;color:var(--ink);font:16px/1.55 Outfit,system-ui,sans-serif;background:#2a2235;overflow-x:clip}
-.decor{position:fixed;inset:0;background:url(essais/01/fond.webp) center/cover;filter:blur(40px) brightness(.45) saturate(1.2);transform:scale(1.2);z-index:-1}
+.decor{position:fixed;inset:0;background:#2a2235 center/cover;filter:blur(40px) brightness(.45) saturate(1.2);transform:scale(1.2);z-index:-1}
 main{min-height:100%;display:grid;grid-template-columns:auto minmax(0,380px);gap:56px;justify-content:center;align-items:center;padding:var(--esp)}
 .tel{position:relative;height:min(88vh,860px);aspect-ratio:944/2048;border-radius:44px;overflow:hidden;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 10px #111,0 0 0 11px #333;touch-action:none;user-select:none;-webkit-user-select:none}
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .verrou{position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;align-items:center;padding:calc(9% + env(safe-area-inset-top)) 6% calc(6% + env(safe-area-inset-bottom));text-shadow:0 1px 12px rgba(0,0,0,.25)}
 .date{font-weight:500;font-size:clamp(15px,2.1vh,19px);margin:0}
 .heure{font-weight:300;font-size:clamp(64px,11vh,104px);line-height:1;margin:4px 0 0;letter-spacing:-.02em}
-.notif{margin-top:auto;width:100%;background:rgba(40,30,50,.42);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-radius:22px;padding:14px 16px;font-size:14px;line-height:1.4;text-shadow:none}
-.notif p{margin:0}
-.notif p+p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.notif .app{font-weight:600;font-size:13px;color:var(--doux);margin-bottom:4px}
 .panneau{display:flex;flex-direction:column;gap:20px}
 .panneau>*{margin:0}
 h1{font-weight:600;font-size:clamp(32px,4vw,44px);line-height:1.05}
@@ -38,48 +34,65 @@ label{display:flex;flex-direction:column;gap:8px;font-weight:500}
 input[type=range]{width:100%;height:44px;accent-color:var(--accent)}
 .case{flex-direction:row;align-items:center;gap:12px;min-height:44px}
 .case input{width:22px;height:22px;accent-color:var(--accent);margin:0}
-#etat{font-size:14px;color:var(--doux)}
+#etat,#actualite{font-size:14px;color:var(--doux)}
+.titre-bloc{font-weight:500}
+.vignettes{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.vignettes button{min-height:0;padding:0;aspect-ratio:118/256;border-radius:8px;background:#000 center/cover;opacity:.55;transition:opacity .2s ease}
+.vignettes button:hover{opacity:.85}
+.vignettes button[aria-pressed=true]{opacity:1;outline:2px solid var(--accent);outline-offset:2px}
 .astuce{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:3;max-width:calc(100% - 160px);margin:0;padding:10px 16px;border-radius:22px;font-size:14px;line-height:1.35;background:rgba(40,30,50,.55);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);pointer-events:none}
 .astuce[hidden]{display:none}
-.ouvrir,#fermer{display:none}
+.barre,#fermer{display:none}
+body.nu main{display:block;padding:0}
+body.nu .tel{position:fixed;inset:0;height:auto;aspect-ratio:auto;border-radius:0;box-shadow:none}
+body.nu :is(.verrou,.panneau,.barre,.astuce,.decor){display:none}
 button:not(:disabled),input:is([type=checkbox],[type=range]):not(:disabled),label:has(input:is([type=checkbox]):not(:disabled)){cursor:pointer}
 @media (max-width:760px){
   main{display:block;padding:0}
   .tel{position:fixed;inset:0;height:auto;aspect-ratio:auto;border-radius:0;box-shadow:none}
-  .ouvrir{display:block;position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:3;background:rgba(40,30,50,.55);color:var(--ink);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+  .barre{display:flex;align-items:center;gap:4px;position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));z-index:3;transform:translateX(-50%);padding:4px;border-radius:999px;background:rgba(40,30,50,.55);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:opacity .3s ease}
+  .barre button{background:transparent;color:var(--ink);min-width:44px;padding:0 14px}
+  .barre .fleche{font-size:24px;line-height:1;padding:0 0 3px}
+  #compteur{min-width:58px;text-align:center;font-weight:500;font-size:15px;white-space:nowrap}
+  body.discret .barre{opacity:0;pointer-events:none}
+  .astuce{left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);text-align:center}
   .panneau{position:fixed;left:0;right:0;bottom:0;z-index:4;max-height:85vh;overflow:auto;padding:var(--esp) var(--esp) calc(var(--esp) + env(safe-area-inset-bottom));background:#1d1726;border-radius:24px 24px 0 0;transform:translateY(105%);transition:transform .3s ease}
   .panneau.ouvert{transform:none}
   #fermer{display:block}
-  body:has(.panneau.ouvert) :is(.ouvrir,.astuce){visibility:hidden}
+  body:has(.panneau.ouvert) :is(.barre,.astuce){visibility:hidden}
   h1{font-size:32px}
-  .verrou{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 }
 @media (pointer:coarse){.tel{cursor:pointer}}
-@media (prefers-reduced-motion:reduce){.panneau{transition:none}}
+@media (prefers-reduced-motion:reduce){.panneau,.barre,.vignettes button{transition:none}}
 </style>
 </head>
 <body>
-<div class="decor" aria-hidden="true"></div>
+<div class="decor" id="decor" aria-hidden="true"></div>
 <main>
-  <div class="tel" id="tel" role="img" aria-label="Écran verrouillé : plage au coucher du soleil avec deux palmiers et un hamac, qui bouge en relief">
+  <div class="tel" id="tel" role="img" aria-label="Écran verrouillé avec le fond d'écran choisi, qui bouge en relief">
     <canvas id="vue"></canvas>
     <div class="verrou" aria-hidden="true">
       <p class="date" id="date">Samedi 19 décembre</p>
       <p class="heure" id="heure">06:30</p>
-      <div class="notif">
-        <p class="app">Actualité positive · maintenant</p>
-        <p>Le Brésil a adopté une réforme historique réduisant le temps de travail, récemment entrée en vigueur. Cette avancée promet un meilleur équilibre entre vie pro et personnelle pour des millions de Brésiliens.</p>
-      </div>
     </div>
   </div>
 
   <p class="astuce" id="astuce" role="status" hidden>Touche l'écran pour activer l'inclinaison</p>
-  <button class="ouvrir" id="ouvrir" aria-controls="panneau" aria-expanded="false">Réglages</button>
+  <div class="barre" id="barre">
+    <button class="fleche" id="precedent" aria-label="Image précédente">‹</button>
+    <span id="compteur" role="status">…</span>
+    <button class="fleche" id="suivant" aria-label="Image suivante">›</button>
+    <button id="ouvrir" aria-controls="panneau" aria-expanded="false">Réglages</button>
+  </div>
 
   <section class="panneau" id="panneau" aria-label="Réglages de la démonstration">
     <h1>Fond d'écran avec profondeur</h1>
-    <p>L'image du jour de l'Actualité positive, avec sa profondeur calculée par l'IA. Incline le téléphone, ou fais glisser le doigt ou la souris sur l'image : les palmiers se détachent du ciel.</p>
-    <p class="note">Le sable du premier plan reste en place ; plus c'est loin, plus ça bouge. Ce qui était caché derrière les palmiers et le hamac est redessiné par une IA.</p>
+    <p>Des images de l'Actualité positive, avec leur profondeur calculée par l'IA. Incline le téléphone, ou fais glisser le doigt ou la souris sur l'image : les plans se détachent les uns des autres.</p>
+    <div class="reglages">
+      <p class="titre-bloc" id="titreChoix">Choix de l'image</p>
+      <div class="vignettes" id="vignettes" role="group" aria-labelledby="titreChoix"></div>
+      <p id="actualite"></p>
+    </div>
     <div class="reglages">
       <button id="capteur">Activer l'inclinaison</button>
       <label for="intensite">Intensité de l'effet
@@ -88,6 +101,7 @@ button:not(:disabled),input:is([type=checkbox],[type=range]):not(:disabled),labe
       <label class="case" for="voirProfondeur"><input type="checkbox" id="voirProfondeur"> Voir les calques et leur profondeur</label>
       <p id="etat" role="status">Mouvement : automatique</p>
     </div>
+    <p class="note">Ce qui est tout près reste en place ; plus c'est loin, plus ça bouge. Ce qui était caché derrière le premier plan est redessiné par une IA.</p>
     <button class="second" id="fermer">Fermer</button>
   </section>
 </main>
@@ -111,7 +125,7 @@ majHeure();
 setInterval(majHeure, 10000);
 
 // Panneau sur téléphone
-const ouvrir = (oui) => { panneau.classList.toggle("ouvert", oui); $("ouvrir").setAttribute("aria-expanded", String(oui)); };
+const ouvrir = (oui) => { panneau.classList.toggle("ouvert", oui); $("ouvrir").setAttribute("aria-expanded", String(oui)); if (!oui) montrerBarre(); };
 $("ouvrir").addEventListener("click", () => ouvrir(true));
 $("fermer").addEventListener("click", () => ouvrir(false));
 
@@ -153,14 +167,22 @@ gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
 const U = {};
 for (const n of ["fond", "plan1", "decoupe", "cartes", "vue", "ech", "ori", "courbe", "voir"]) U[n] = gl.getUniformLocation(prog, n);
 
-const texture = (unite, image) => {
+// Quatre textures, créées une fois, puis remplies à chaque changement d'image.
+const NOMS = ["fond", "plan1", "decoupe", "cartes"], FICHIERS = ["fond.webp", "image.webp", "decoupe.png", "cartes.png"];
+const textures = NOMS.map((nom, unite) => {
   const t = gl.createTexture();
   gl.activeTexture(gl.TEXTURE0 + unite);
   gl.bindTexture(gl.TEXTURE_2D, t);
+  for (const [k, val] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, val);
+  gl.uniform1i(U[nom], unite);
+  return t;
+});
+const texture = (unite, image) => {
+  gl.activeTexture(gl.TEXTURE0 + unite);
+  gl.bindTexture(gl.TEXTURE_2D, textures[unite]);
   gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
   gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
   gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, image);
-  for (const [k, val] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, val);
 };
 const charger = (src) => new Promise((ok, ko) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ko(new Error("Image introuvable : " + src)); i.src = src; });
 
@@ -277,12 +299,76 @@ const dessiner = (t) => {
 // Pour les tests : fige la position (x et y de -1 à 1)
 window.demoFixer = (x, y) => { source = "test"; derniereAction = Infinity; cible.x = pos.x = x; cible.y = pos.y = y; };
 
+// Choix de l'image. Chaque essai a son dossier : essais/03/fond.webp, image.webp, decoupe.png, cartes.png.
 // Le premier plan garde les couleurs de l'image d'origine ; decoupe.png dit où il est.
-Promise.all(["fond.webp", "image.webp", "decoupe.png", "cartes.png"].map((f) => charger("essais/01/" + f))).then((images) => {
-  images.forEach((image, n) => texture(n, image));
-  ["fond", "plan1", "decoupe", "cartes"].forEach((nom, n) => gl.uniform1i(U[nom], n));
-  cadrer();
-  requestAnimationFrame(dessiner);
+const adresse = new URLSearchParams(location.search);
+const nu = adresse.get("nu") === "1"; // pour les contrôles : seulement l'image, sans habillage
+document.body.classList.toggle("nu", nu);
+let liste = [], courant = -1, jeton = 0, lance = false;
+const vignettes = $("vignettes"), compteur = $("compteur");
+const majChoix = () => {
+  if (courant < 0) return;
+  const e = liste[courant];
+  compteur.textContent = (courant + 1) + " / " + liste.length;
+  $("titreChoix").textContent = "Image " + (courant + 1) + " sur " + liste.length;
+  $("actualite").textContent = e.actualite;
+  [...vignettes.children].forEach((b, n) => b.setAttribute("aria-pressed", String(n === courant)));
+  $("decor").style.backgroundImage = "url(essais/" + e.id + "/vignette.webp)";
+  const u = new URL(location.href);
+  u.searchParams.set("image", e.id);
+  history.replaceState(null, "", u);
+};
+const choisir = async (n) => {
+  if (!liste.length) return;
+  n = (n + liste.length) % liste.length;
+  const mien = ++jeton, dossier = "essais/" + liste[n].id + "/";
+  compteur.textContent = "…";
+  try {
+    const images = await Promise.all(FICHIERS.map((f) => charger(dossier + f)));
+    if (mien !== jeton) return; // une autre image a été demandée entre-temps
+    images.forEach((image, k) => texture(k, image));
+    courant = n;
+    majChoix();
+    if (!lance) { lance = true; cadrer(); requestAnimationFrame(dessiner); }
+    // L'image suivante est préparée d'avance, pour passer de l'une à l'autre sans attendre.
+    if (!nu) { const suite = "essais/" + liste[(n + 1) % liste.length].id + "/"; FICHIERS.forEach((f) => { new Image().src = suite + f; }); }
+  } catch (e) {
+    if (mien === jeton) { dire("erreur, " + e.message); majChoix(); }
+  }
+};
+$("precedent").addEventListener("click", () => choisir(courant - 1));
+$("suivant").addEventListener("click", () => choisir(courant + 1));
+addEventListener("keydown", (e) => {
+  if (e.target.matches("input") || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.key === "ArrowLeft") choisir(courant - 1);
+  if (e.key === "ArrowRight") choisir(courant + 1);
+});
+
+// Sur téléphone, les boutons du bas s'effacent au bout de quelques secondes pour laisser voir toute l'image.
+// Un contact avec l'écran les fait revenir.
+let effacement = 0;
+const montrerBarre = () => {
+  document.body.classList.remove("discret");
+  clearTimeout(effacement);
+  effacement = setTimeout(() => { if (!panneau.classList.contains("ouvert") && !$("barre").contains(document.activeElement)) document.body.classList.add("discret"); }, 4000);
+};
+addEventListener("pointerdown", montrerBarre);
+addEventListener("focusin", montrerBarre);
+
+fetch("essais/liste.json").then((r) => { if (!r.ok) throw new Error("liste des images introuvable"); return r.json(); }).then((essais) => {
+  liste = essais;
+  essais.forEach((e, n) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.style.backgroundImage = "url(essais/" + e.id + "/vignette.webp)";
+    b.setAttribute("aria-label", "Image " + (n + 1));
+    b.setAttribute("aria-pressed", "false");
+    b.addEventListener("click", () => choisir(n));
+    vignettes.append(b);
+  });
+  const voulu = essais.findIndex((e) => e.id === adresse.get("image"));
+  montrerBarre();
+  return choisir(Math.max(0, voulu));
 }).catch((e) => { dire("erreur, " + e.message); });
 }
 </script>

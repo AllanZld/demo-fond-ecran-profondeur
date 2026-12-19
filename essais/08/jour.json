@@ -1,0 +1,18 @@
+{
+ "version": 1,
+ "date": "2026-11-29",
+ "actualite": "Un forage de 80 mètres sécurise désormais l'eau du jardin botanique du Val Rahmeh à Menton. Ce havre de biodiversité abritant des espèces exotiques rares peut continuer à s'épanouir malgré le changement climatique.",
+ "image": "image.webp",
+ "vignette": "vignette.webp",
+ "profondeur": {
+  "plans": 3,
+  "relief": 0.1926,
+  "couleurs": [
+   "plan-0.webp",
+   "plan-1.webp",
+   "image.webp"
+  ],
+  "decoupes": "decoupes.png",
+  "cartes": "cartes.png"
+ }
+}

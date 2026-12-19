@@ -1,0 +1,16 @@
+{
+ "version": 1,
+ "date": "2026-12-03",
+ "actualite": "Une biotech a obtenu des résultats cliniques prometteurs contre une maladie neuromusculaire rare. Les patients traités ont montré une amélioration notable de leur mobilité, suscitant un immense espoir thérapeutique.",
+ "image": "image.webp",
+ "vignette": "vignette.webp",
+ "profondeur": {
+  "plans": 1,
+  "relief": 0.1926,
+  "couleurs": [
+   "image.webp"
+  ],
+  "decoupes": "decoupes.png",
+  "cartes": "cartes.png"
+ }
+}

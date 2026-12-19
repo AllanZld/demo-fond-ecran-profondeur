@@ -1,106 +1,132 @@
 [
  {
   "id": "01",
-  "actualite": "Le Brésil a adopté une réforme historique réduisant le temps de travail, récemment entrée en vigueur. Cette avancée promet un meilleur équilibre entre vie pro et personnelle pour des millions de Brésiliens."
+  "actualite": "Le Brésil a adopté une réforme historique réduisant le temps de travail, récemment entrée en vigueur. Cette avancée promet un meilleur équilibre entre vie pro et personnelle pour des millions de Brésiliens.",
+  "date": "2026-12-18"
  },
  {
   "id": "02",
-  "actualite": "Chamonix se dote d'un hélicoptère de secours nouvelle génération, équipé d'un rotor à cinq pales. Cet appareil renforce les opérations de sauvetage en haute montagne, y compris dans des conditions extrêmes."
+  "actualite": "Chamonix se dote d'un hélicoptère de secours nouvelle génération, équipé d'un rotor à cinq pales. Cet appareil renforce les opérations de sauvetage en haute montagne, y compris dans des conditions extrêmes.",
+  "date": "2026-12-01"
  },
  {
   "id": "03",
-  "actualite": "En Loire-Atlantique, deux projets solidaires ont été récompensés pour favoriser l'autonomie des personnes en situation de handicap, dont un service de courses livrées à vélo cargo électrique."
+  "actualite": "En Loire-Atlantique, deux projets solidaires ont été récompensés pour favoriser l'autonomie des personnes en situation de handicap, dont un service de courses livrées à vélo cargo électrique.",
+  "date": "2026-12-14"
  },
  {
   "id": "04",
-  "actualite": "En Suisse, le Conseil des États a rejeté l'extension des ouvertures dominicales. Cette décision préserve le dimanche comme jour de repos, où les vitrines fermées se parent de paysages alpins invitant à la contemplation."
+  "actualite": "En Suisse, le Conseil des États a rejeté l'extension des ouvertures dominicales. Cette décision préserve le dimanche comme jour de repos, où les vitrines fermées se parent de paysages alpins invitant à la contemplation.",
+  "date": "2026-12-16"
  },
  {
   "id": "05",
-  "actualite": "La dette publique grecque poursuit sa désescalade historique, confirmant le redressement économique du pays. Les derniers chiffres montrent une amélioration continue, saluée par les institutions européennes."
+  "actualite": "La dette publique grecque poursuit sa désescalade historique, confirmant le redressement économique du pays. Les derniers chiffres montrent une amélioration continue, saluée par les institutions européennes.",
+  "date": "2026-11-28"
  },
  {
   "id": "06",
-  "actualite": "Le FMI s'apprête à valider 2,2 milliards de dollars de soutien pour le Sénégal, une étape majeure pour l'économie du pays. Ce financement doit renforcer la stabilité macroéconomique et les réformes structurelles."
+  "actualite": "Le FMI s'apprête à valider 2,2 milliards de dollars de soutien pour le Sénégal, une étape majeure pour l'économie du pays. Ce financement doit renforcer la stabilité macroéconomique et les réformes structurelles.",
+  "date": "2026-12-13"
  },
  {
   "id": "07",
-  "actualite": "Le Québec propose d'instaurer trois semaines de vacances payées dès un an de service. Une première nord-américaine pour un meilleur équilibre entre vie professionnelle et personnelle."
+  "actualite": "Le Québec propose d'instaurer trois semaines de vacances payées dès un an de service. Une première nord-américaine pour un meilleur équilibre entre vie professionnelle et personnelle.",
+  "date": "2026-12-12"
  },
  {
   "id": "08",
-  "actualite": "Un forage de 80 mètres sécurise désormais l'eau du jardin botanique du Val Rahmeh à Menton. Ce havre de biodiversité abritant des espèces exotiques rares peut continuer à s'épanouir malgré le changement climatique."
+  "actualite": "Un forage de 80 mètres sécurise désormais l'eau du jardin botanique du Val Rahmeh à Menton. Ce havre de biodiversité abritant des espèces exotiques rares peut continuer à s'épanouir malgré le changement climatique.",
+  "date": "2026-11-29"
  },
  {
   "id": "09",
-  "actualite": "Un record mondial de stabilité a été établi par le réacteur de fusion nucléaire WEST à Cadarache. Cette avancée majeure rapproche l'humanité de la maîtrise de l'énergie des étoiles, une source propre et illimitée."
+  "actualite": "Un record mondial de stabilité a été établi par le réacteur de fusion nucléaire WEST à Cadarache. Cette avancée majeure rapproche l'humanité de la maîtrise de l'énergie des étoiles, une source propre et illimitée.",
+  "date": "2026-12-15"
  },
  {
   "id": "10",
-  "actualite": "Une biotech a obtenu des résultats cliniques prometteurs contre une maladie neuromusculaire rare. Les patients traités ont montré une amélioration notable de leur mobilité, suscitant un immense espoir thérapeutique."
+  "actualite": "Une biotech a obtenu des résultats cliniques prometteurs contre une maladie neuromusculaire rare. Les patients traités ont montré une amélioration notable de leur mobilité, suscitant un immense espoir thérapeutique.",
+  "date": "2026-12-03"
  },
  {
   "id": "11",
-  "actualite": "Une expédition au large du Brésil a révélé la plus vaste forêt marine tropicale au monde. Cet écosystème abrite des algues géantes et des rhodolithes pastel, créant un paysage sous-marin spectaculaire."
+  "actualite": "Une expédition au large du Brésil a révélé la plus vaste forêt marine tropicale au monde. Cet écosystème abrite des algues géantes et des rhodolithes pastel, créant un paysage sous-marin spectaculaire.",
+  "date": "2026-12-10"
  },
  {
   "id": "12",
-  "actualite": "Une nouvelle passerelle en bois sécurise la voie verte du littoral à Gruissan, dans l'Aude. Elle s'élance en courbe élégante au-dessus des eaux de l'étang, offrant un passage paisible au cœur des paysages lagunaires."
+  "actualite": "Une nouvelle passerelle en bois sécurise la voie verte du littoral à Gruissan, dans l'Aude. Elle s'élance en courbe élégante au-dessus des eaux de l'étang, offrant un passage paisible au cœur des paysages lagunaires.",
+  "date": "2026-11-30"
  },
  {
   "id": "13",
-  "actualite": "Une ourse polaire a donné naissance à trois oursons au zoo de Copenhague. Un événement rarissime pour cette espèce menacée. Les triplés, en bonne santé, incarnent un espoir pour la conservation des ours polaires."
+  "actualite": "Une ourse polaire a donné naissance à trois oursons au zoo de Copenhague. Un événement rarissime pour cette espèce menacée. Les triplés, en bonne santé, incarnent un espoir pour la conservation des ours polaires.",
+  "date": "2026-12-06"
  },
  {
   "id": "14",
-  "actualite": "Le gypaète barbu, autrefois disparu des Alpes, confirme son retour grâce à des décennies de réintroduction. Ce rapace majestueux recolonise désormais durablement les massifs alpins, un succès écologique majeur."
+  "actualite": "Le gypaète barbu, autrefois disparu des Alpes, confirme son retour grâce à des décennies de réintroduction. Ce rapace majestueux recolonise désormais durablement les massifs alpins, un succès écologique majeur.",
+  "date": "2026-10-17"
  },
  {
   "id": "15",
-  "actualite": "Le transport médical héliporté se déploie dans plusieurs régions du Québec, reliant les zones isolées aux hôpitaux. Ce service améliore l'accès aux soins d'urgence pour les communautés éloignées."
+  "actualite": "Le transport médical héliporté se déploie dans plusieurs régions du Québec, reliant les zones isolées aux hôpitaux. Ce service améliore l'accès aux soins d'urgence pour les communautés éloignées.",
+  "date": "2026-10-21"
  },
  {
   "id": "16",
-  "actualite": "Déploiement de territoires d'électrification et soutien à 100 000 foyers chauffés au fioul. Objectif : remplacer les vielles chaudières poluantes par des pompes à chaleur plus propres."
+  "actualite": "Déploiement de territoires d'électrification et soutien à 100 000 foyers chauffés au fioul. Objectif : remplacer les vielles chaudières poluantes par des pompes à chaleur plus propres.",
+  "date": "2026-10-25"
  },
  {
   "id": "17",
-  "actualite": "Le Liban a lancé un programme de prise en charge des implants cochléaires pour les jeunes enfants, leur offrant la possibilité d'accéder au monde sonore."
+  "actualite": "Le Liban a lancé un programme de prise en charge des implants cochléaires pour les jeunes enfants, leur offrant la possibilité d'accéder au monde sonore.",
+  "date": "2026-10-28"
  },
  {
   "id": "18",
-  "actualite": "La réserve naturelle de Jujols dans les Pyrénées-Orientales fête ses 40 ans avec un bilan remarquable. Ce territoire protégé a su préserver des écosystèmes rares et une biodiversité exceptionnelle entre mer et montagne."
+  "actualite": "La réserve naturelle de Jujols dans les Pyrénées-Orientales fête ses 40 ans avec un bilan remarquable. Ce territoire protégé a su préserver des écosystèmes rares et une biodiversité exceptionnelle entre mer et montagne.",
+  "date": "2026-10-29"
  },
  {
   "id": "19",
-  "actualite": "Au Vietnam, un arrêt de train dédié facilite l'accès aux soins dans les provinces centrales. Le trajet traverse rizières en miroir et montagnes brumeuses, transformant le voyage médical en un moment serein et plein d'espoir."
+  "actualite": "Au Vietnam, un arrêt de train dédié facilite l'accès aux soins dans les provinces centrales. Le trajet traverse rizières en miroir et montagnes brumeuses, transformant le voyage médical en un moment serein et plein d'espoir.",
+  "date": "2026-10-30"
  },
  {
   "id": "20",
-  "actualite": "La Mauritanie instaure un repos biologique pour reconstituer ses stocks de poulpe. Cette mesure de préservation marine vise à protéger une ressource essentielle pour l'économie locale en laissant les écosystèmes se régénérer."
+  "actualite": "La Mauritanie instaure un repos biologique pour reconstituer ses stocks de poulpe. Cette mesure de préservation marine vise à protéger une ressource essentielle pour l'économie locale en laissant les écosystèmes se régénérer.",
+  "date": "2026-11-02"
  },
  {
   "id": "21",
-  "actualite": "Des docteurs juniors arrivent en Mayenne pour renforcer l'accès aux soins dans ce territoire rural. Une nouvelle génération de soignants s'enracine au cœur du bocage mayennais, entre prairies et clochers."
+  "actualite": "Des docteurs juniors arrivent en Mayenne pour renforcer l'accès aux soins dans ce territoire rural. Une nouvelle génération de soignants s'enracine au cœur du bocage mayennais, entre prairies et clochers.",
+  "date": "2026-11-03"
  },
  {
   "id": "22",
-  "actualite": "Les puits de carbone terrestres (forêts, sols) montrent un rebond inattendu de leur capacité d'absorption à l'échelle mondiale. Cette résilience offre un souffle d'espoir dans la lutte contre le réchauffement climatique."
+  "actualite": "Les puits de carbone terrestres (forêts, sols) montrent un rebond inattendu de leur capacité d'absorption à l'échelle mondiale. Cette résilience offre un souffle d'espoir dans la lutte contre le réchauffement climatique.",
+  "date": "2026-11-05"
  },
  {
   "id": "23",
-  "actualite": "La Wallonie investit 10,5 millions d'euros pour assainir le bassin du ruisseau des Moulins. Ce chantier vise à restaurer la qualité de l'eau et la biodiversité de ce cours d'eau pollué."
+  "actualite": "La Wallonie investit 10,5 millions d'euros pour assainir le bassin du ruisseau des Moulins. Ce chantier vise à restaurer la qualité de l'eau et la biodiversité de ce cours d'eau pollué.",
+  "date": "2026-11-07"
  },
  {
   "id": "24",
-  "actualite": "Le TGV M franchit une étape clé avec des gains énergétiques majeurs. Freinage régénératif et aérodynamique optimisée promettent une efficacité accrue, rapprochant sa mise en service commerciale."
+  "actualite": "Le TGV M franchit une étape clé avec des gains énergétiques majeurs. Freinage régénératif et aérodynamique optimisée promettent une efficacité accrue, rapprochant sa mise en service commerciale.",
+  "date": "2026-11-08"
  },
  {
   "id": "25",
-  "actualite": "La justice impose des restrictions à l'exploitation de la biomasse en Guyane pour protéger la biodiversité. Autour du lac de Petit-Saut, la faune et la flore menacées retrouvent un espoir de préservation."
+  "actualite": "La justice impose des restrictions à l'exploitation de la biomasse en Guyane pour protéger la biodiversité. Autour du lac de Petit-Saut, la faune et la flore menacées retrouvent un espoir de préservation.",
+  "date": "2026-11-10"
  },
  {
   "id": "26",
-  "actualite": "La récolte d'huîtres reprend partiellement sur l'étang de Thau après une période d'interruption. Cette réouverture redonne espoir aux ostréiculteurs et promet le retour d'un produit emblématique de la région."
+  "actualite": "La récolte d'huîtres reprend partiellement sur l'étang de Thau après une période d'interruption. Cette réouverture redonne espoir aux ostréiculteurs et promet le retour d'un produit emblématique de la région.",
+  "date": "2026-12-19"
  }
 ]

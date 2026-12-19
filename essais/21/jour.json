@@ -1,0 +1,17 @@
+{
+ "version": 1,
+ "date": "2026-11-03",
+ "actualite": "Des docteurs juniors arrivent en Mayenne pour renforcer l'accès aux soins dans ce territoire rural. Une nouvelle génération de soignants s'enracine au cœur du bocage mayennais, entre prairies et clochers.",
+ "image": "image.webp",
+ "vignette": "vignette.webp",
+ "profondeur": {
+  "plans": 2,
+  "relief": 0.1926,
+  "couleurs": [
+   "plan-0.webp",
+   "image.webp"
+  ],
+  "decoupes": "decoupes.png",
+  "cartes": "cartes.png"
+ }
+}

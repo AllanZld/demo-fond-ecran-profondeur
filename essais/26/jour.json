@@ -1,0 +1,16 @@
+{
+ "version": 1,
+ "date": "2026-12-19",
+ "actualite": "La récolte d'huîtres reprend partiellement sur l'étang de Thau après une période d'interruption. Cette réouverture redonne espoir aux ostréiculteurs et promet le retour d'un produit emblématique de la région.",
+ "image": "image.webp",
+ "vignette": "vignette.webp",
+ "profondeur": {
+  "plans": 1,
+  "relief": 0.1926,
+  "couleurs": [
+   "image.webp"
+  ],
+  "decoupes": "decoupes.png",
+  "cartes": "cartes.png"
+ }
+}

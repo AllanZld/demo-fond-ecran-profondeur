@@ -1,0 +1,17 @@
+{
+ "version": 1,
+ "date": "2026-11-07",
+ "actualite": "La Wallonie investit 10,5 millions d'euros pour assainir le bassin du ruisseau des Moulins. Ce chantier vise à restaurer la qualité de l'eau et la biodiversité de ce cours d'eau pollué.",
+ "image": "image.webp",
+ "vignette": "vignette.webp",
+ "profondeur": {
+  "plans": 2,
+  "relief": 0.1926,
+  "couleurs": [
+   "plan-0.webp",
+   "image.webp"
+  ],
+  "decoupes": "decoupes.png",
+  "cartes": "cartes.png"
+ }
+}

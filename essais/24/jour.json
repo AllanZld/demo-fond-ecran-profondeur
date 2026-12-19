@@ -1,0 +1,17 @@
+{
+ "version": 1,
+ "date": "2026-11-08",
+ "actualite": "Le TGV M franchit une étape clé avec des gains énergétiques majeurs. Freinage régénératif et aérodynamique optimisée promettent une efficacité accrue, rapprochant sa mise en service commerciale.",
+ "image": "image.webp",
+ "vignette": "vignette.webp",
+ "profondeur": {
+  "plans": 2,
+  "relief": 0.1926,
+  "couleurs": [
+   "plan-0.webp",
+   "image.webp"
+  ],
+  "decoupes": "decoupes.png",
+  "cartes": "cartes.png"
+ }
+}

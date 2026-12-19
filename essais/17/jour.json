@@ -1,0 +1,16 @@
+{
+ "version": 1,
+ "date": "2026-10-28",
+ "actualite": "Le Liban a lancé un programme de prise en charge des implants cochléaires pour les jeunes enfants, leur offrant la possibilité d'accéder au monde sonore.",
+ "image": "image.webp",
+ "vignette": "vignette.webp",
+ "profondeur": {
+  "plans": 1,
+  "relief": 0.1926,
+  "couleurs": [
+   "image.webp"
+  ],
+  "decoupes": "decoupes.png",
+  "cartes": "cartes.png"
+ }
+}

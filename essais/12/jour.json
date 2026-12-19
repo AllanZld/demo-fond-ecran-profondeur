@@ -1,0 +1,17 @@
+{
+ "version": 1,
+ "date": "2026-11-30",
+ "actualite": "Une nouvelle passerelle en bois sécurise la voie verte du littoral à Gruissan, dans l'Aude. Elle s'élance en courbe élégante au-dessus des eaux de l'étang, offrant un passage paisible au cœur des paysages lagunaires.",
+ "image": "image.webp",
+ "vignette": "vignette.webp",
+ "profondeur": {
+  "plans": 2,
+  "relief": 0.1926,
+  "couleurs": [
+   "plan-0.webp",
+   "image.webp"
+  ],
+  "decoupes": "decoupes.png",
+  "cartes": "cartes.png"
+ }
+}

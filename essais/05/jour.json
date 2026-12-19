@@ -1,0 +1,17 @@
+{
+ "version": 1,
+ "date": "2026-11-28",
+ "actualite": "La dette publique grecque poursuit sa désescalade historique, confirmant le redressement économique du pays. Les derniers chiffres montrent une amélioration continue, saluée par les institutions européennes.",
+ "image": "image.webp",
+ "vignette": "vignette.webp",
+ "profondeur": {
+  "plans": 2,
+  "relief": 0.1926,
+  "couleurs": [
+   "plan-0.webp",
+   "image.webp"
+  ],
+  "decoupes": "decoupes.png",
+  "cartes": "cartes.png"
+ }
+}

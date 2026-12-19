@@ -1,0 +1,17 @@
+{
+ "version": 1,
+ "date": "2026-11-10",
+ "actualite": "La justice impose des restrictions à l'exploitation de la biomasse en Guyane pour protéger la biodiversité. Autour du lac de Petit-Saut, la faune et la flore menacées retrouvent un espoir de préservation.",
+ "image": "image.webp",
+ "vignette": "vignette.webp",
+ "profondeur": {
+  "plans": 2,
+  "relief": 0.1926,
+  "couleurs": [
+   "plan-0.webp",
+   "image.webp"
+  ],
+  "decoupes": "decoupes.png",
+  "cartes": "cartes.png"
+ }
+}

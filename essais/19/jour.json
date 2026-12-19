@@ -1,0 +1,17 @@
+{
+ "version": 1,
+ "date": "2026-10-30",
+ "actualite": "Au Vietnam, un arrêt de train dédié facilite l'accès aux soins dans les provinces centrales. Le trajet traverse rizières en miroir et montagnes brumeuses, transformant le voyage médical en un moment serein et plein d'espoir.",
+ "image": "image.webp",
+ "vignette": "vignette.webp",
+ "profondeur": {
+  "plans": 2,
+  "relief": 0.1926,
+  "couleurs": [
+   "plan-0.webp",
+   "image.webp"
+  ],
+  "decoupes": "decoupes.png",
+  "cartes": "cartes.png"
+ }
+}

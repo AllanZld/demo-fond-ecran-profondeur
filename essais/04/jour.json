@@ -1,0 +1,17 @@
+{
+ "version": 1,
+ "date": "2026-12-16",
+ "actualite": "En Suisse, le Conseil des États a rejeté l'extension des ouvertures dominicales. Cette décision préserve le dimanche comme jour de repos, où les vitrines fermées se parent de paysages alpins invitant à la contemplation.",
+ "image": "image.webp",
+ "vignette": "vignette.webp",
+ "profondeur": {
+  "plans": 2,
+  "relief": 0.1926,
+  "couleurs": [
+   "plan-0.webp",
+   "image.webp"
+  ],
+  "decoupes": "decoupes.png",
+  "cartes": "cartes.png"
+ }
+}

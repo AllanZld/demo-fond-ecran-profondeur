@@ -1,0 +1,18 @@
+{
+ "version": 1,
+ "date": "2026-12-10",
+ "actualite": "Une expédition au large du Brésil a révélé la plus vaste forêt marine tropicale au monde. Cet écosystème abrite des algues géantes et des rhodolithes pastel, créant un paysage sous-marin spectaculaire.",
+ "image": "image.webp",
+ "vignette": "vignette.webp",
+ "profondeur": {
+  "plans": 3,
+  "relief": 0.1926,
+  "couleurs": [
+   "plan-0.webp",
+   "plan-1.webp",
+   "image.webp"
+  ],
+  "decoupes": "decoupes.png",
+  "cartes": "cartes.png"
+ }
+}

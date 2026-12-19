@@ -1,0 +1,17 @@
+{
+ "version": 1,
+ "date": "2026-10-17",
+ "actualite": "Le gypaète barbu, autrefois disparu des Alpes, confirme son retour grâce à des décennies de réintroduction. Ce rapace majestueux recolonise désormais durablement les massifs alpins, un succès écologique majeur.",
+ "image": "image.webp",
+ "vignette": "vignette.webp",
+ "profondeur": {
+  "plans": 2,
+  "relief": 0.1926,
+  "couleurs": [
+   "plan-0.webp",
+   "image.webp"
+  ],
+  "decoupes": "decoupes.png",
+  "cartes": "cartes.png"
+ }
+}

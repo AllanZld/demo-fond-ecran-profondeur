@@ -1,0 +1,17 @@
+{
+ "version": 1,
+ "date": "2026-12-13",
+ "actualite": "Le FMI s'apprête à valider 2,2 milliards de dollars de soutien pour le Sénégal, une étape majeure pour l'économie du pays. Ce financement doit renforcer la stabilité macroéconomique et les réformes structurelles.",
+ "image": "image.webp",
+ "vignette": "vignette.webp",
+ "profondeur": {
+  "plans": 2,
+  "relief": 0.1926,
+  "couleurs": [
+   "plan-0.webp",
+   "image.webp"
+  ],
+  "decoupes": "decoupes.png",
+  "cartes": "cartes.png"
+ }
+}

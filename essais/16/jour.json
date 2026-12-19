@@ -1,0 +1,18 @@
+{
+ "version": 1,
+ "date": "2026-10-25",
+ "actualite": "Déploiement de territoires d'électrification et soutien à 100 000 foyers chauffés au fioul. Objectif : remplacer les vielles chaudières poluantes par des pompes à chaleur plus propres.",
+ "image": "image.webp",
+ "vignette": "vignette.webp",
+ "profondeur": {
+  "plans": 3,
+  "relief": 0.1926,
+  "couleurs": [
+   "plan-0.webp",
+   "plan-1.webp",
+   "image.webp"
+  ],
+  "decoupes": "decoupes.png",
+  "cartes": "cartes.png"
+ }
+}

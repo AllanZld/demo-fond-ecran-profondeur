@@ -1,0 +1,16 @@
+{
+ "version": 1,
+ "date": "2026-11-05",
+ "actualite": "Les puits de carbone terrestres (forêts, sols) montrent un rebond inattendu de leur capacité d'absorption à l'échelle mondiale. Cette résilience offre un souffle d'espoir dans la lutte contre le réchauffement climatique.",
+ "image": "image.webp",
+ "vignette": "vignette.webp",
+ "profondeur": {
+  "plans": 1,
+  "relief": 0.1926,
+  "couleurs": [
+   "image.webp"
+  ],
+  "decoupes": "decoupes.png",
+  "cartes": "cartes.png"
+ }
+}

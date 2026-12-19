@@ -1,0 +1,17 @@
+{
+ "version": 1,
+ "date": "2026-12-15",
+ "actualite": "Un record mondial de stabilité a été établi par le réacteur de fusion nucléaire WEST à Cadarache. Cette avancée majeure rapproche l'humanité de la maîtrise de l'énergie des étoiles, une source propre et illimitée.",
+ "image": "image.webp",
+ "vignette": "vignette.webp",
+ "profondeur": {
+  "plans": 2,
+  "relief": 0.1926,
+  "couleurs": [
+   "plan-0.webp",
+   "image.webp"
+  ],
+  "decoupes": "decoupes.png",
+  "cartes": "cartes.png"
+ }
+}

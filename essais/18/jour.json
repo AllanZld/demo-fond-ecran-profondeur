@@ -1,0 +1,17 @@
+{
+ "version": 1,
+ "date": "2026-10-29",
+ "actualite": "La réserve naturelle de Jujols dans les Pyrénées-Orientales fête ses 40 ans avec un bilan remarquable. Ce territoire protégé a su préserver des écosystèmes rares et une biodiversité exceptionnelle entre mer et montagne.",
+ "image": "image.webp",
+ "vignette": "vignette.webp",
+ "profondeur": {
+  "plans": 2,
+  "relief": 0.1926,
+  "couleurs": [
+   "plan-0.webp",
+   "image.webp"
+  ],
+  "decoupes": "decoupes.png",
+  "cartes": "cartes.png"
+ }
+}

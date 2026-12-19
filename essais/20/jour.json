@@ -1,0 +1,18 @@
+{
+ "version": 1,
+ "date": "2026-11-02",
+ "actualite": "La Mauritanie instaure un repos biologique pour reconstituer ses stocks de poulpe. Cette mesure de préservation marine vise à protéger une ressource essentielle pour l'économie locale en laissant les écosystèmes se régénérer.",
+ "image": "image.webp",
+ "vignette": "vignette.webp",
+ "profondeur": {
+  "plans": 3,
+  "relief": 0.1926,
+  "couleurs": [
+   "plan-0.webp",
+   "plan-1.webp",
+   "image.webp"
+  ],
+  "decoupes": "decoupes.png",
+  "cartes": "cartes.png"
+ }
+}

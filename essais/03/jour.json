@@ -1,0 +1,17 @@
+{
+ "version": 1,
+ "date": "2026-12-14",
+ "actualite": "En Loire-Atlantique, deux projets solidaires ont été récompensés pour favoriser l'autonomie des personnes en situation de handicap, dont un service de courses livrées à vélo cargo électrique.",
+ "image": "image.webp",
+ "vignette": "vignette.webp",
+ "profondeur": {
+  "plans": 2,
+  "relief": 0.1926,
+  "couleurs": [
+   "plan-0.webp",
+   "image.webp"
+  ],
+  "decoupes": "decoupes.png",
+  "cartes": "cartes.png"
+ }
+}

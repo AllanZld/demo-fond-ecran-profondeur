@@ -1,0 +1,17 @@
+{
+ "version": 1,
+ "date": "2026-10-21",
+ "actualite": "Le transport médical héliporté se déploie dans plusieurs régions du Québec, reliant les zones isolées aux hôpitaux. Ce service améliore l'accès aux soins d'urgence pour les communautés éloignées.",
+ "image": "image.webp",
+ "vignette": "vignette.webp",
+ "profondeur": {
+  "plans": 2,
+  "relief": 0.1926,
+  "couleurs": [
+   "plan-0.webp",
+   "image.webp"
+  ],
+  "decoupes": "decoupes.png",
+  "cartes": "cartes.png"
+ }
+}

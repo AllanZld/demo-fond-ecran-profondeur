@@ -1,0 +1,17 @@
+{
+ "version": 1,
+ "date": "2026-12-06",
+ "actualite": "Une ourse polaire a donné naissance à trois oursons au zoo de Copenhague. Un événement rarissime pour cette espèce menacée. Les triplés, en bonne santé, incarnent un espoir pour la conservation des ours polaires.",
+ "image": "image.webp",
+ "vignette": "vignette.webp",
+ "profondeur": {
+  "plans": 2,
+  "relief": 0.1926,
+  "couleurs": [
+   "plan-0.webp",
+   "image.webp"
+  ],
+  "decoupes": "decoupes.png",
+  "cartes": "cartes.png"
+ }
+}

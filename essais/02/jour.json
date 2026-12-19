@@ -1,0 +1,17 @@
+{
+ "version": 1,
+ "date": "2026-12-01",
+ "actualite": "Chamonix se dote d'un hélicoptère de secours nouvelle génération, équipé d'un rotor à cinq pales. Cet appareil renforce les opérations de sauvetage en haute montagne, y compris dans des conditions extrêmes.",
+ "image": "image.webp",
+ "vignette": "vignette.webp",
+ "profondeur": {
+  "plans": 2,
+  "relief": 0.1926,
+  "couleurs": [
+   "plan-0.webp",
+   "image.webp"
+  ],
+  "decoupes": "decoupes.png",
+  "cartes": "cartes.png"
+ }
+}

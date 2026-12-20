@@ -5,10 +5,11 @@
  "image": "image.webp",
  "vignette": "vignette.webp",
  "profondeur": {
-  "plans": 2,
+  "plans": 3,
   "relief": 0.1926,
   "couleurs": [
    "plan-0.webp",
+   "plan-1.webp",
    "image.webp"
   ],
   "decoupes": "decoupes.png",

@@ -42,6 +42,12 @@ input[type=range]{width:100%;height:44px;accent-color:var(--accent)}
 .vignettes button[aria-pressed=true]{opacity:1;outline:2px solid var(--accent);outline-offset:2px}
 .astuce{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:3;max-width:calc(100% - 160px);margin:0;padding:10px 16px;border-radius:22px;font-size:14px;line-height:1.35;background:rgba(40,30,50,.55);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);pointer-events:none}
 .astuce[hidden]{display:none}
+.versions{display:none;gap:4px}
+body.comparer .versions{display:flex}
+.versions button{background:transparent;color:var(--ink);border:1px solid var(--bord);padding:0 18px}
+.versions button[aria-pressed=true]{background:var(--accent);color:#2a1d22;border-color:var(--accent)}
+.comparaison{display:none}
+body.comparer .comparaison{display:flex}
 .barre,#fermer{display:none}
 body.nu main{display:block;padding:0}
 body.nu .tel{position:fixed;inset:0;height:auto;aspect-ratio:auto;border-radius:0;box-shadow:none}
@@ -55,6 +61,8 @@ button:not(:disabled),input:is([type=checkbox],[type=range]):not(:disabled),labe
   .barre .fleche{font-size:24px;line-height:1;padding:0 0 3px}
   #compteur{min-width:58px;text-align:center;font-weight:500;font-size:15px;white-space:nowrap}
   body.discret .barre{opacity:0;pointer-events:none}
+  body.comparer #compteur,body.comparer .comparaison{display:none}
+  .barre .versions button{padding:0 12px}
   .astuce{left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);text-align:center}
   .panneau{position:fixed;left:0;right:0;bottom:0;z-index:4;max-height:85vh;overflow:auto;padding:var(--esp) var(--esp) calc(var(--esp) + env(safe-area-inset-bottom));background:#1d1726;border-radius:24px 24px 0 0;transform:translateY(105%);transition:transform .3s ease}
   .panneau.ouvert{transform:none}
@@ -81,6 +89,7 @@ button:not(:disabled),input:is([type=checkbox],[type=range]):not(:disabled),labe
   <div class="barre" id="barre">
     <button class="fleche" id="precedent" aria-label="Image précédente">‹</button>
     <span id="compteur" role="status">…</span>
+    <span class="versions" role="group" aria-label="Version des calques"><button type="button" data-version="avant" aria-pressed="false">Avant</button><button type="button" data-version="apres" aria-pressed="true">Après</button></span>
     <button class="fleche" id="suivant" aria-label="Image suivante">›</button>
     <button id="ouvrir" aria-controls="panneau" aria-expanded="false">Réglages</button>
   </div>
@@ -92,6 +101,11 @@ button:not(:disabled),input:is([type=checkbox],[type=range]):not(:disabled),labe
       <p class="titre-bloc" id="titreChoix">Choix de l'image</p>
       <div class="vignettes" id="vignettes" role="group" aria-labelledby="titreChoix"></div>
       <p id="actualite"></p>
+    </div>
+    <div class="reglages comparaison">
+      <p class="titre-bloc">Comparer les calques</p>
+      <span class="versions" role="group" aria-label="Version des calques"><button type="button" data-version="avant" aria-pressed="false">Avant</button><button type="button" data-version="apres" aria-pressed="true">Après</button></span>
+      <p id="detailVersion">Avant : les calques du 19 décembre. Après : ceux recalculés le 20 décembre.</p>
     </div>
     <div class="reglages">
       <button id="capteur">Activer l'inclinaison</button>
@@ -344,6 +358,23 @@ const adresse = new URLSearchParams(location.search);
 const nu = adresse.get("nu") === "1"; // pour les contrôles : seulement l'image, sans habillage
 document.body.classList.toggle("nu", nu);
 let liste = [], courant = -1, jeton = 0, lance = false, nbPlans = 1, reliefImage = 0;
+// Comparaison : avant/liste.json donne les images dont les calques d'avant le recalcul sont gardés dans avant/essais/.
+let anciennes = new Set(), version = adresse.get("version") === "avant" ? "avant" : "apres";
+const dossierDe = (id, v = version) => (v === "avant" && anciennes.has(id) ? "avant/" : "") + "essais/" + id + "/";
+const adresseDe = (id, f, v) => (f === "image.webp" ? "essais/" + id + "/" : dossierDe(id, v)) + f;
+const fichiersDuJeu = (id, plans, v) => ["decoupes.png", "cartes.png", ...fichiersDe(plans)].map((f) => adresseDe(id, f, v));
+const prechargerJeu = (id, v) => lireCalques(dossierDe(id, v)).then((c) => fichiersDuJeu(id, c.plans, v).forEach((u) => { new Image().src = u; })).catch(() => {});
+const majVersions = () => {
+  const dispo = courant >= 0 && anciennes.has(liste[courant].id);
+  document.body.classList.toggle("comparer", dispo);
+  document.querySelectorAll(".versions button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.version === version)));
+};
+document.querySelectorAll(".versions button").forEach((b) => b.addEventListener("click", () => {
+  if (version === b.dataset.version) return;
+  version = b.dataset.version;
+  majVersions();
+  choisir(courant);
+}));
 const vignettes = $("vignettes"), compteur = $("compteur");
 const majChoix = () => {
   if (courant < 0) return;
@@ -355,16 +386,18 @@ const majChoix = () => {
   $("decor").style.backgroundImage = "url(essais/" + e.id + "/vignette.webp)";
   const u = new URL(location.href);
   u.searchParams.set("image", e.id);
+  if (version === "avant") u.searchParams.set("version", "avant"); else u.searchParams.delete("version");
   history.replaceState(null, "", u);
+  majVersions();
 };
 const choisir = async (n) => {
   if (!liste.length) return;
   n = (n + liste.length) % liste.length;
-  const mien = ++jeton, dossier = "essais/" + liste[n].id + "/";
+  const mien = ++jeton, id = liste[n].id, dossier = dossierDe(id);
   compteur.textContent = "…";
   try {
     const { plans, relief } = await lireCalques(dossier);
-    const [decoupes, cartes, ...couleurs] = await Promise.all(["decoupes.png", "cartes.png", ...fichiersDe(plans)].map((f) => charger(dossier + f)));
+    const [decoupes, cartes, ...couleurs] = await Promise.all(fichiersDuJeu(id, plans).map(charger));
     if (mien !== jeton) return; // une autre image a été demandée entre-temps
     couleurs.forEach((image, k) => texture(k, image));
     texture(4, decoupes);
@@ -375,9 +408,10 @@ const choisir = async (n) => {
     majChoix();
     if (!lance) { lance = true; cadrer(); requestAnimationFrame(dessiner); }
     // L'image suivante est préparée d'avance, pour passer de l'une à l'autre sans attendre.
+    // Et l'autre version de la même image, pour passer d'Avant à Après sans attendre.
     if (!nu) {
-      const suite = "essais/" + liste[(n + 1) % liste.length].id + "/";
-      lireCalques(suite).then((c) => ["decoupes.png", "cartes.png", ...fichiersDe(c.plans)].forEach((f) => { new Image().src = suite + f; })).catch(() => {});
+      prechargerJeu(liste[(n + 1) % liste.length].id, version);
+      if (anciennes.has(id)) prechargerJeu(id, version === "avant" ? "apres" : "avant");
     }
   } catch (e) {
     if (mien === jeton) { dire("erreur, " + e.message); majChoix(); }
@@ -397,13 +431,15 @@ let effacement = 0;
 const montrerBarre = () => {
   document.body.classList.remove("discret");
   clearTimeout(effacement);
-  effacement = setTimeout(() => { if (!panneau.classList.contains("ouvert") && !$("barre").contains(document.activeElement)) document.body.classList.add("discret"); }, 4000);
+  effacement = setTimeout(() => { if (!document.body.classList.contains("comparer") && !panneau.classList.contains("ouvert") && !$("barre").contains(document.activeElement)) document.body.classList.add("discret"); }, 4000);
 };
 addEventListener("pointerdown", montrerBarre);
 addEventListener("focusin", montrerBarre);
 
-fetch("essais/liste.json").then((r) => { if (!r.ok) throw new Error("liste des images introuvable"); return r.json(); }).then((essais) => {
+const listeAnciennes = fetch("avant/liste.json").then((r) => (r.ok ? r.json() : [])).catch(() => []);
+fetch("essais/liste.json").then((r) => { if (!r.ok) throw new Error("liste des images introuvable"); return r.json(); }).then(async (essais) => {
   liste = essais;
+  anciennes = new Set(await listeAnciennes);
   essais.forEach((e, n) => {
     const b = document.createElement("button");
     b.type = "button";
